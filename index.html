@@ -4,365 +4,816 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AI & Tech Hub - Kho công cụ AI, tiện ích trực tuyến và thủ thuật công nghệ miễn phí.">
-<meta name="theme-color" content="#101426">
+<meta name="description" content="AI & Tech Hub - Công cụ AI miễn phí, tiện ích trực tuyến và mẹo công nghệ hữu ích.">
 <title>AI & Tech Hub - Công cụ AI miễn phí</title>
+
 <style>
 :root {
-  --bg:#0c1020;
-  --panel:#151c30;
-  --panel2:#1b2540;
-  --text:#f4f6ff;
-  --muted:#9ba8c2;
-  --accent:#8b7cff;
-  --cyan:#51d5e8;
-  --border:#29334d;
+  --bg: #0b1020;
+  --panel: #141c30;
+  --panel2: #1b2740;
+  --text: #f4f7ff;
+  --muted: #aab5ca;
+  --primary: #7c8cff;
+  --secondary: #31d6bd;
+  --border: rgba(255,255,255,.1);
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:var(--text);
-  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
 }
-button,input,textarea,select{font:inherit}
-a{color:inherit;text-decoration:none}
-header{
-  position:sticky;top:0;z-index:10;
-  background:#0c1020ed;backdrop-filter:blur(15px);
-  border-bottom:1px solid var(--border);
+
+header {
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
 }
-.nav{
-  max-width:1120px;margin:auto;padding:16px 22px;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
 }
-.logo{font-size:21px;font-weight:850;letter-spacing:-1px}
-.logo span{color:var(--accent)}
-nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
-nav a:hover{color:white}
-.container{max-width:1120px;margin:auto;padding:0 22px}
-.hero{text-align:center;padding:75px 15px 48px}
-.tag{
-  display:inline-block;padding:8px 14px;border-radius:30px;
-  background:#8b7cff20;color:#b7adff;font-size:12px;
-  border:1px solid #8b7cff50;
+
+.logo span { color: var(--primary); }
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 14px;
 }
-h1{font-size:clamp(34px,6vw,58px);line-height:1.12;letter-spacing:-2px;margin:22px 0 15px}
-.gradient{
-  background:linear-gradient(90deg,#a89bff,#56d6e8);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
+
+nav a:hover { color: white; }
+
+.hero {
+  text-align: center;
+  padding: 65px 20px 45px;
+  max-width: 850px;
+  margin: auto;
 }
-.hero p{color:var(--muted);line-height:1.8;max-width:620px;margin:0 auto 25px}
-.search{
-  max-width:590px;margin:auto;display:flex;gap:10px;
-  padding:7px;background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;
+
+.hero h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.15;
+  margin-bottom: 15px;
 }
-.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:10px}
-.btn{
-  border:0;border-radius:9px;background:var(--accent);
-  color:white;padding:11px 17px;cursor:pointer;font-weight:650;
+
+.hero h1 span {
+  color: var(--primary);
 }
-.btn:hover{filter:brightness(1.15)}
-.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
-.stats{
-  display:flex;justify-content:center;gap:35px;margin-top:27px;
-  color:var(--muted);font-size:13px;flex-wrap:wrap;
+
+.hero p {
+  color: var(--muted);
+  font-size: 17px;
 }
-.stats strong{color:white}
-.section{padding:30px 0 45px}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
-h2{font-size:25px;margin:0 0 7px;letter-spacing:-.7px}
-.sub{color:var(--muted);font-size:14px;margin:0}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-.chip{
-  padding:9px 15px;border:1px solid var(--border);border-radius:30px;
-  background:var(--panel);color:var(--muted);cursor:pointer;font-size:13px;
+
+.search {
+  display: flex;
+  gap: 10px;
+  margin: 30px auto 0;
+  max-width: 600px;
 }
-.chip.active,.chip:hover{background:#8b7cff25;color:#c5bdff;border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:20px;transition:.2s;
+
+input, textarea, select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0e1729;
+  color: white;
+  font-size: 15px;
 }
-.card:hover{transform:translateY(-3px);border-color:#7770c5}
-.card-icon{
-  width:46px;height:46px;border-radius:12px;
-  display:grid;place-items:center;background:#8b7cff20;font-size:23px;
-  margin-bottom:15px;
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
 }
-.card h3{font-size:17px;margin:0 0 9px}
-.card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:42px}
-.card button{margin-top:8px;width:100%}
-.tool-area{display:none;margin-top:16px}
-.tool-area.open{display:block}
-.tool-box{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:23px;margin-top:20px;
+
+button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 12px 17px;
+  background: var(--primary);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
 }
-.tool-box h3{margin:0 0 8px}
-.field{margin:15px 0}
-.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
-.field input,.field textarea,.field select{
-  width:100%;padding:12px;border-radius:9px;
-  border:1px solid var(--border);background:#0d1427;color:white;outline:none;
+
+button:hover { opacity: .85; }
+
+button.secondary {
+  background: var(--panel2);
+  border: 1px solid var(--border);
 }
-.field textarea{min-height:120px;resize:vertical}
-.result{
-  padding:14px;background:#0d1427;border:1px solid var(--border);
-  border-radius:9px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere;
+
+button.green { background: #168d79; }
+button.red { background: #a33b50; }
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 25px 20px 60px;
 }
-footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
-.empty{color:var(--muted);padding:25px;text-align:center;display:none}
-@media(max-width:760px){
-  nav{gap:12px;font-size:12px}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .hero{padding-top:55px}
+
+.section-title {
+  font-size: 25px;
+  margin-bottom: 20px;
 }
-@media(max-width:480px){
-  .grid{grid-template-columns:1fr}
-  .nav{padding:13px 15px}
-  .logo{font-size:18px}
-  nav{gap:10px}
-  .container{padding:0 15px}
-  .hero{padding-top:45px}
-  .stats{gap:15px}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.category-btn {
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.category-btn.active {
+  background: var(--primary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+
+.card-icon { font-size: 34px; }
+
+.card h3 { margin: 10px 0 5px; }
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 45px;
+}
+
+.card button { margin-top: 10px; }
+
+.tool-area {
+  display: none;
+  margin-top: 35px;
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.tool-area.open { display: block; }
+
+.tool-area h2 { margin-top: 0; }
+
+.tool-area label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.tool-area .result {
+  margin-top: 15px;
+  padding: 14px;
+  background: #0e1729;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.range-value {
+  color: var(--secondary);
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer a {
+  color: var(--primary);
+  text-decoration: none;
+  margin: 0 8px;
+}
+
+@media(max-width:600px) {
+  header { padding: 15px; }
+  nav a { margin-left: 8px; font-size: 12px; }
+  .hero { padding-top: 45px; }
+  .search { flex-direction: column; }
+  .container { padding-left: 15px; padding-right: 15px; }
+  .tool-area { padding: 18px; }
 }
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="nav">
-    <a href="#" class="logo">AI & <span>Tech Hub.</span></a>
-    <nav>
-      <a href="#tools">Công cụ</a>
-      <a href="#about">Giới thiệu</a>
-    </nav>
-  </div>
+  <div class="logo">AI & <span>Tech Hub</span></div>
+  <nav>
+    <a href="#home">Trang chủ</a>
+    <a href="#tools">Công cụ</a>
+    <a href="#about">Giới thiệu</a>
+  </nav>
 </header>
 
-<main>
-<section class="hero">
-  <span class="tag">✦ Nền tảng tiện ích công nghệ miễn phí</span>
-  <h1>Khám phá sức mạnh<br><span class="gradient">AI & Công nghệ</span></h1>
-  <p>Tổng hợp công cụ AI, tiện ích trực tuyến và thủ thuật công nghệ giúp công việc của bạn đơn giản và hiệu quả hơn.</p>
+<section class="hero" id="home">
+  <h1>Công cụ thông minh<br><span>Cho cuộc sống số</span></h1>
+  <p>Khám phá các công cụ AI, tiện ích miễn phí và mẹo công nghệ hữu ích.</p>
+
   <div class="search">
-    <input id="searchInput" placeholder="Tìm kiếm công cụ bạn cần..." oninput="filterTools()">
-    <button class="btn" onclick="filterTools()">Tìm kiếm</button>
-  </div>
-  <div class="stats">
-    <span>🧰 <strong>5</strong> công cụ</span>
-    <span>💰 <strong>Miễn phí</strong></span>
-    <span>📱 <strong>Đa thiết bị</strong></span>
+    <input id="searchInput" type="text" placeholder="Tìm kiếm công cụ...">
+    <button onclick="searchTools()">Tìm kiếm</button>
   </div>
 </section>
 
-<div class="container">
-<section class="section" id="tools">
-  <div class="section-title">
-    <div>
-      <h2>Khám phá công cụ</h2>
-      <p class="sub">Những tiện ích hữu ích dành cho bạn</p>
-    </div>
-  </div>
+<main class="container" id="tools">
+  <h2 class="section-title">Khám phá công cụ</h2>
 
   <div class="categories">
-    <button class="chip active" onclick="setCategory('all',this)">Tất cả</button>
-    <button class="chip" onclick="setCategory('utility',this)">Tiện ích</button>
-    <button class="chip" onclick="setCategory('ai',this)">Công cụ AI</button>
+    <button class="category-btn active" onclick="setCategory('all',this)">Tất cả</button>
+    <button class="category-btn" onclick="setCategory('utility',this)">Tiện ích</button>
+    <button class="category-btn" onclick="setCategory('ai',this)">Công cụ AI</button>
   </div>
 
   <div class="grid" id="toolGrid">
-    <article class="card" data-category="utility" data-name="máy tính phần trăm tính chiết khấu giảm giá">
+
+    <article class="card" data-category="utility" data-name="tính phần trăm máy tính">
       <div class="card-icon">🧮</div>
-      <h3>Máy tính phần trăm</h3>
-      <p>Tính phần trăm, giảm giá và mức tăng giảm nhanh chóng.</p>
-      <button class="btn" onclick="openTool('percent')">Sử dụng ngay →</button>
+      <h3>Tính phần trăm</h3>
+      <p>Tính nhanh phần trăm của một số bất kỳ.</p>
+      <button onclick="openTool('percent')">Sử dụng ngay →</button>
     </article>
 
-    <article class="card" data-category="utility" data-name="tạo mật khẩu password bảo mật">
+    <article class="card" data-category="utility" data-name="tạo mật khẩu password">
       <div class="card-icon">🔐</div>
       <h3>Tạo mật khẩu</h3>
       <p>Tạo mật khẩu ngẫu nhiên với độ dài tùy chọn.</p>
-      <button class="btn" onclick="openTool('password')">Sử dụng ngay →</button>
+      <button onclick="openTool('password')">Sử dụng ngay →</button>
     </article>
 
     <article class="card" data-category="utility" data-name="đếm từ ký tự văn bản">
       <div class="card-icon">📝</div>
       <h3>Đếm từ và ký tự</h3>
       <p>Đếm số từ, ký tự và dòng trong văn bản.</p>
-      <button class="btn" onclick="openTool('counter')">Sử dụng ngay →</button>
+      <button onclick="openTool('counter')">Sử dụng ngay →</button>
     </article>
 
-    <article class="card" data-category="ai" data-name="tạo prompt câu lệnh chatgpt ai">
-      <div class="card-icon">🤖</div>
-      <h3>Trợ lý tạo Prompt AI</h3>
-      <p>Gợi ý câu lệnh để sử dụng ChatGPT hiệu quả hơn.</p>
-      <button class="btn" onclick="openTool('prompt')">Sử dụng ngay →</button>
+    <article class="card" data-category="ai" data-name="tạo prompt câu lệnh AI">
+      <div class="card-icon">✨</div>
+      <h3>Tạo Prompt AI</h3>
+      <p>Gợi ý câu lệnh để sử dụng với các công cụ AI.</p>
+      <button onclick="openTool('prompt')">Sử dụng ngay →</button>
     </article>
 
-    <article class="card" data-category="utility" data-name="chuyển đổi đơn vị chiều dài khối lượng nhiệt độ">
+    <article class="card" data-category="utility" data-name="chuyển đổi đơn vị">
       <div class="card-icon">📏</div>
       <h3>Chuyển đổi đơn vị</h3>
-      <p>Chuyển đổi mét, centimet, kilomet và các đơn vị khác.</p>
-      <button class="btn" onclick="openTool('convert')">Sử dụng ngay →</button>
+      <p>Chuyển đổi mét, centimet, kilogram và gram.</p>
+      <button onclick="openTool('convert')">Sử dụng ngay →</button>
     </article>
-  </div>
-  <div class="empty" id="empty">Không tìm thấy công cụ phù hợp.</div>
 
-  <div class="tool-area" id="toolArea">
-    <div class="tool-box">
-      <div class="section-title">
-        <div>
-          <h3 id="toolTitle">Công cụ</h3>
-          <p class="sub" id="toolDescription"></p>
-        </div>
-        <button class="btn secondary" onclick="closeTool()">✕ Đóng</button>
-      </div>
-      <div id="toolContent"></div>
-    </div>
-  </div>
-</section>
+    <article class="card" data-category="ai" data-name="chuyển văn bản thành giọng nói text to speech">
+      <div class="card-icon">🎙️</div>
+      <h3>Chuyển văn bản thành giọng nói</h3>
+      <p>Đọc văn bản bằng giọng nam hoặc nữ, điều chỉnh tốc độ và cao độ.</p>
+      <button onclick="openTool('tts')">Sử dụng ngay →</button>
+    </article>
 
-<section class="section" id="about">
-  <h2>Về AI & Tech Hub</h2>
-  <p class="sub" style="line-height:1.9;max-width:700px">
-    AI & Tech Hub là nơi tổng hợp các công cụ trực tuyến miễn phí,
-    chia sẻ kiến thức về trí tuệ nhân tạo và thủ thuật công nghệ.
-    Chúng tôi hướng đến trải nghiệm đơn giản, hữu ích và dễ sử dụng.
-  </p>
-</section>
-</div>
+  </div>
+
+  <section class="tool-area" id="toolArea">
+    <div id="toolContent"></div>
+  </section>
 </main>
 
+<section class="container" id="about">
+  <h2 class="section-title">Về AI & Tech Hub</h2>
+  <p class="muted">
+    AI & Tech Hub là website chia sẻ công cụ trực tuyến, kiến thức AI
+    và mẹo công nghệ. Mục tiêu là giúp mọi người sử dụng công nghệ
+    dễ dàng và hiệu quả hơn.
+  </p>
+</section>
+
 <footer>
-  <div class="container">
-    <strong>AI & Tech Hub.</strong><br><br>
-    Công cụ hữu ích – Công nghệ dễ dàng.<br>
-    © 2026 AI & Tech Hub. All rights reserved.
-  </div>
+  <p>© 2026 AI & Tech Hub. All rights reserved.</p>
+  <p>
+    <a href="#about">Giới thiệu</a>
+    <a href="mailto:contact@example.com">Liên hệ</a>
+  </p>
+  <p>Website đang trong quá trình phát triển.</p>
 </footer>
 
 <script>
-const area=document.getElementById('toolArea');
-const content=document.getElementById('toolContent');
+const area = document.getElementById('toolArea');
+const content = document.getElementById('toolContent');
 
-function openTool(name){
-  const tools={
-    percent:{
-      title:'🧮 Máy tính phần trăm',
-      desc:'Tính tỷ lệ phần trăm và giảm giá.',
-      html:`<div class="field"><label>Giá trị ban đầu</label><input id="p1" type="number" placeholder="Ví dụ: 500000"></div>
-      <div class="field"><label>Phần trăm (%)</label><input id="p2" type="number" placeholder="Ví dụ: 20"></div>
-      <button class="btn" onclick="calcPercent()">Tính kết quả</button><div id="pResult" class="result">Kết quả sẽ hiển thị tại đây.</div>`
-    },
-    password:{
-      title:'🔐 Tạo mật khẩu',
-      desc:'Tạo mật khẩu ngẫu nhiên ngay trên trình duyệt.',
-      html:`<div class="field"><label>Độ dài mật khẩu (8–64)</label><input id="passLength" type="number" min="8" max="64" value="16"></div>
-      <button class="btn" onclick="makePassword()">Tạo mật khẩu</button>
-      <div id="passResult" class="result">Mật khẩu của bạn sẽ xuất hiện tại đây.</div>
-      <button class="btn secondary" onclick="copyResult('passResult')">Sao chép</button>`
-    },
-    counter:{
-      title:'📝 Đếm từ và ký tự',
-      desc:'Phân tích văn bản nhanh chóng.',
-      html:`<div class="field"><label>Nhập văn bản</label><textarea id="counterText" placeholder="Nhập hoặc dán văn bản tại đây..." oninput="countText()"></textarea></div>
-      <div class="result" id="countResult">0 từ · 0 ký tự · 0 dòng</div>`
-    },
-    prompt:{
-      title:'🤖 Trợ lý tạo Prompt AI',
-      desc:'Tạo câu lệnh gợi ý để sử dụng với AI.',
-      html:`<div class="field"><label>Bạn muốn AI làm gì?</label><input id="promptTask" placeholder="Ví dụ: Viết bài quảng cáo bán hàng"></div>
-      <div class="field"><label>Phong cách mong muốn</label><select id="promptStyle"><option>Chuyên nghiệp</option><option>Thân thiện, gần gũi</option><option>Hài hước, sáng tạo</option><option>Ngắn gọn, súc tích</option></select></div>
-      <div class="field"><label>Thông tin bổ sung</label><textarea id="promptExtra" placeholder="Nhập yêu cầu cụ thể..."></textarea></div>
-      <button class="btn" onclick="makePrompt()">Tạo Prompt</button>
-      <div id="promptResult" class="result">Prompt sẽ hiển thị tại đây.</div>
-      <button class="btn secondary" onclick="copyResult('promptResult')">Sao chép Prompt</button>`
-    },
-    convert:{
-      title:'📏 Chuyển đổi đơn vị',
-      desc:'Chuyển đổi các đơn vị thông dụng.',
-      html:`<div class="field"><label>Giá trị cần chuyển đổi</label><input id="cValue" type="number" value="1"></div>
-      <div class="field"><label>Chuyển từ</label><select id="cFrom"><option value="m">Mét (m)</option><option value="cm">Centimet (cm)</option><option value="km">Kilomet (km)</option><option value="mm">Milimet (mm)</option></select></div>
-      <div class="field"><label>Chuyển sang</label><select id="cTo"><option value="cm">Centimet (cm)</option><option value="m">Mét (m)</option><option value="km">Kilomet (km)</option><option value="mm">Milimet (mm)</option></select></div>
-      <button class="btn" onclick="convertUnit()">Chuyển đổi</button><div id="cResult" class="result">Kết quả sẽ xuất hiện tại đây.</div>`
-    }
+function openTool(name) {
+  const tools = {
+
+    percent: `
+      <h2>🧮 Tính phần trăm</h2>
+      <label>Giá trị ban đầu</label>
+      <input id="percentA" type="number" placeholder="Ví dụ: 500">
+      <label>Phần trăm (%)</label>
+      <input id="percentB" type="number" placeholder="Ví dụ: 20">
+      <div class="actions">
+        <button onclick="calcPercent()">Tính kết quả</button>
+      </div>
+      <div class="result" id="percentResult">Kết quả sẽ hiển thị ở đây.</div>
+    `,
+
+    password: `
+      <h2>🔐 Tạo mật khẩu</h2>
+      <label>Độ dài mật khẩu</label>
+      <input id="passLength" type="number" min="6" max="64" value="16">
+      <label><input type="checkbox" id="passNumbers" checked style="width:auto"> Có số</label>
+      <label><input type="checkbox" id="passSymbols" checked style="width:auto"> Có ký tự đặc biệt</label>
+      <div class="actions">
+        <button onclick="makePassword()">Tạo mật khẩu</button>
+      </div>
+      <div class="result" id="passResult">Mật khẩu sẽ hiển thị ở đây.</div>
+    `,
+
+    counter: `
+      <h2>📝 Đếm từ và ký tự</h2>
+      <label>Nhập văn bản</label>
+      <textarea id="counterText" oninput="countText()" placeholder="Nhập nội dung tại đây..."></textarea>
+      <div class="result" id="counterResult">Số từ: 0 | Ký tự: 0 | Số dòng: 0</div>
+    `,
+
+    prompt: `
+      <h2>✨ Tạo Prompt AI</h2>
+      <label>Bạn muốn AI làm gì?</label>
+      <input id="promptTask" placeholder="Ví dụ: Viết bài quảng cáo bán hàng">
+      <label>Phong cách mong muốn</label>
+      <select id="promptStyle">
+        <option>Chuyên nghiệp</option>
+        <option>Ngắn gọn, dễ hiểu</option>
+        <option>Hài hước, gần gũi</option>
+        <option>Sáng tạo, độc đáo</option>
+      </select>
+      <label>Đối tượng hướng đến</label>
+      <input id="promptAudience" placeholder="Ví dụ: Người dùng trẻ">
+      <div class="actions">
+        <button onclick="makePrompt()">Tạo Prompt</button>
+      </div>
+      <div class="result" id="promptResult">Prompt sẽ hiển thị ở đây.</div>
+    `,
+
+    convert: `
+      <h2>📏 Chuyển đổi đơn vị</h2>
+      <label>Giá trị cần đổi</label>
+      <input id="convertValue" type="number" placeholder="Nhập số">
+      <div class="form-row">
+        <div>
+          <label>Đơn vị ban đầu</label>
+          <select id="convertFrom">
+            <option value="m">Mét (m)</option>
+            <option value="cm">Centimet (cm)</option>
+            <option value="km">Kilomet (km)</option>
+            <option value="kg">Kilogram (kg)</option>
+            <option value="g">Gram (g)</option>
+          </select>
+        </div>
+        <div>
+          <label>Đơn vị muốn đổi</label>
+          <select id="convertTo">
+            <option value="cm">Centimet (cm)</option>
+            <option value="m">Mét (m)</option>
+            <option value="km">Kilomet (km)</option>
+            <option value="g">Gram (g)</option>
+            <option value="kg">Kilogram (kg)</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button onclick="convertUnit()">Chuyển đổi</button>
+      </div>
+      <div class="result" id="convertResult">Kết quả sẽ hiển thị ở đây.</div>
+    `,
+
+    tts: `
+      <h2>🎙️ Chuyển văn bản thành giọng nói</h2>
+      <p class="muted">
+        Nhập văn bản để thiết bị đọc thành tiếng.
+        Công cụ sử dụng giọng đọc có sẵn của trình duyệt hoặc thiết bị.
+      </p>
+
+      <label>Văn bản cần đọc</label>
+      <textarea id="ttsText" maxlength="10000"
+        oninput="updateTTSCount()"
+        placeholder="Nhập hoặc dán văn bản tiếng Việt, tiếng Anh tại đây..."></textarea>
+      <div class="muted" id="ttsCount">0 / 10000 ký tự</div>
+
+      <div class="form-row">
+        <div>
+          <label>Ngôn ngữ</label>
+          <select id="ttsLanguage" onchange="loadTTSVoices()">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">Tiếng Anh</option>
+            <option value="all">Tất cả ngôn ngữ</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Giọng đọc</label>
+          <select id="ttsGender" onchange="loadTTSVoices()">
+            <option value="all">Tất cả giọng</option>
+            <option value="female">Ưu tiên giọng nữ</option>
+            <option value="male">Ưu tiên giọng nam</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Chọn giọng cụ thể</label>
+      <select id="ttsVoice">
+        <option>Đang tải danh sách giọng đọc...</option>
+      </select>
+
+      <div class="form-row">
+        <div>
+          <label>Tốc độ đọc: <span class="range-value" id="rateValue">1</span></label>
+          <input id="ttsRate" type="range" min="0.5" max="2" step="0.1" value="1"
+            oninput="document.getElementById('rateValue').textContent=this.value">
+        </div>
+
+        <div>
+          <label>Cao độ: <span class="range-value" id="pitchValue">1</span></label>
+          <input id="ttsPitch" type="range" min="0.5" max="2" step="0.1" value="1"
+            oninput="document.getElementById('pitchValue').textContent=this.value">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="green" onclick="speakTTS()">▶ Đọc văn bản</button>
+        <button class="secondary" onclick="pauseTTS()">⏸ Tạm dừng</button>
+        <button class="secondary" onclick="resumeTTS()">Tiếp tục</button>
+        <button class="red" onclick="stopTTS()">■ Dừng</button>
+      </div>
+
+      <div class="result" id="ttsStatus">Sẵn sàng đọc văn bản.</div>
+
+      <div style="margin-top:22px;padding-top:15px;border-top:1px solid var(--border)">
+        <h3>🎵 Xuất file MP3</h3>
+        <p class="muted">
+          Phiên bản hiện tại đọc trực tiếp trên thiết bị.
+          Muốn tải MP3 với giọng AI tự nhiên cần kết nối dịch vụ
+          chuyển văn bản thành giọng nói qua máy chủ bảo mật.
+        </p>
+        <button class="secondary" onclick="ttsMP3Info()">Tìm hiểu xuất MP3</button>
+      </div>
+    `
   };
-  const t=tools[name];
-  document.getElementById('toolTitle').textContent=t.title;
-  document.getElementById('toolDescription').textContent=t.desc;
-  content.innerHTML=t.html;
+
+  content.innerHTML = (tools[name] || '<p>Không tìm thấy công cụ.</p>');
   area.classList.add('open');
-  area.scrollIntoView({behavior:'smooth',block:'start'});
-}
-function closeTool(){area.classList.remove('open')}
-function calcPercent(){
-  const a=Number(document.getElementById('p1').value);
-  const b=Number(document.getElementById('p2').value);
-  if(!Number.isFinite(a)||!Number.isFinite(b)||document.getElementById('p1').value===''||document.getElementById('p2').value===''){
-    document.getElementById('pResult').textContent='Vui lòng nhập đầy đủ thông tin.';return;
+  area.scrollIntoView({behavior:'smooth', block:'start'});
+
+  if (name === 'tts') {
+    updateTTSCount();
+    if ('speechSynthesis' in window) {
+      loadTTSVoices();
+      speechSynthesis.onvoiceschanged = loadTTSVoices;
+    } else {
+      document.getElementById('ttsStatus').textContent =
+        'Trình duyệt này không hỗ trợ đọc văn bản.';
+    }
   }
-  const v=a*b/100;
-  document.getElementById('pResult').textContent=
-  `${b}% của ${a.toLocaleString('vi-VN')} = ${v.toLocaleString('vi-VN')}\nGiá trị sau khi giảm ${b}% = ${(a-v).toLocaleString('vi-VN')}`;
 }
-function makePassword(){
-  const n=Math.max(8,Math.min(64,Number(document.getElementById('passLength').value)||16));
-  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
-  const values=new Uint32Array(n);
-  crypto.getRandomValues(values);
-  const pass=Array.from(values,x=>chars[x%chars.length]).join('');
-  document.getElementById('passResult').textContent=pass;
+
+function calcPercent() {
+  const a = Number(document.getElementById('percentA').value);
+  const b = Number(document.getElementById('percentB').value);
+  document.getElementById('percentResult').textContent =
+    Number.isFinite(a) && Number.isFinite(b) ?
+    b + '% của ' + a + ' = ' + (a*b/100) :
+    'Vui lòng nhập đầy đủ hai giá trị.';
 }
-function countText(){
-  const t=document.getElementById('counterText').value;
-  const words=t.trim()?t.trim().split(/\s+/u).length:0;
-  const lines=t.length?t.split(/\n/).length:0;
-  document.getElementById('countResult').textContent=
-  `${words} từ · ${t.length} ký tự · ${lines} dòng`;
-}
-function makePrompt(){
-  const task=document.getElementById('promptTask').value.trim();
-  const style=document.getElementById('promptStyle').value;
-  const extra=document.getElementById('promptExtra').value.trim();
-  if(!task){document.getElementById('promptResult').textContent='Bạn hãy nhập nhiệm vụ trước nhé.';return}
-  document.getElementById('promptResult').textContent=
-  `Bạn là một chuyên gia. Hãy thực hiện yêu cầu sau: ${task}.\n\nPhong cách: ${style}.\n\nThông tin bổ sung: ${extra||'Không có'}.\n\nHãy trình bày kết quả rõ ràng, hữu ích và dễ hiểu.`;
-}
-function convertUnit(){
-  const factors={m:1,cm:.01,km:1000,mm:.001};
-  const v=Number(document.getElementById('cValue').value);
-  const from=document.getElementById('cFrom').value;
-  const to=document.getElementById('cTo').value;
-  if(document.getElementById('cValue').value===''||!Number.isFinite(v)){
-    document.getElementById('cResult').textContent='Vui lòng nhập giá trị hợp lệ.';return;
+
+function makePassword() {
+  let length = Number(document.getElementById('passLength').value);
+  length = Math.max(6, Math.min(64, length || 16));
+
+  let chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if (document.getElementById('passNumbers').checked) chars += '0123456789';
+  if (document.getElementById('passSymbols').checked) chars += '!@#$%^&*()-_=+';
+
+  let result = '';
+  const random = new Uint32Array(length);
+  crypto.getRandomValues(random);
+
+  for (let i=0; i<length; i++) {
+    result += chars[random[i] % chars.length];
   }
-  const result=v*factors[from]/factors[to];
-  document.getElementById('cResult').textContent=`Kết quả: ${result.toLocaleString('vi-VN',{maximumFractionDigits:8})} ${to}`;
+
+  document.getElementById('passResult').innerHTML =
+    '<span id="passwordOutput"></span> <button onclick="copyText(document.getElementById(\'passwordOutput\').textContent)">Sao chép</button>';
+  document.getElementById('passwordOutput').textContent = result;
 }
-function copyResult(id){
-  const t=document.getElementById(id).textContent;
-  if(navigator.clipboard&&window.isSecureContext){
-    navigator.clipboard.writeText(t).then(()=>alert('Đã sao chép!')).catch(()=>alert('Không thể sao chép tự động.'));
-  }else{alert('Trình duyệt không hỗ trợ sao chép tự động. Hãy chọn và sao chép nội dung.')}
+
+function countText() {
+  const text = document.getElementById('counterText').value;
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const lines = text ? text.split(/\r\n|\r|\n/).length : 0;
+
+  document.getElementById('counterResult').textContent =
+    'Số từ: ' + words +
+    ' | Ký tự: ' + text.length +
+    ' | Số dòng: ' + lines;
 }
-let currentCategory='all';
-function setCategory(cat,btn){
-  currentCategory=cat;
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
-  btn.classList.add('active');
-  filterTools();
+
+function makePrompt() {
+  const task = document.getElementById('promptTask').value.trim();
+  const style = document.getElementById('promptStyle').value;
+  const audience = document.getElementById('promptAudience').value.trim();
+
+  if (!task) {
+    alert('Bạn hãy nhập yêu cầu cho AI.');
+    return;
+  }
+
+  const result =
+    'Bạn là một chuyên gia trong lĩnh vực phù hợp. ' +
+    'Hãy thực hiện yêu cầu sau: ' + task + '. ' +
+    'Phong cách: ' + style + '. ' +
+    'Đối tượng hướng đến: ' + (audience || 'Người dùng phổ thông') +
+    '. Trình bày rõ ràng, dễ hiểu và có ví dụ khi cần thiết.';
+
+  document.getElementById('promptResult').innerHTML =
+    '<span id="promptOutput"></span><div class="actions"><button onclick="copyText(document.getElementById(\'promptOutput\').textContent)">Sao chép Prompt</button></div>';
+
+  document.getElementById('promptOutput').textContent = result;
 }
-function filterTools(){
-  const q=document.getElementById('searchInput').value.toLowerCase().trim();
-  let visible=0;
-  document.querySelectorAll('.card').forEach(card=>{
-    const matchText=card.dataset.name.includes(q)||card.innerText.toLowerCase().includes(q);
-    const matchCat=currentCategory==='all'||card.dataset.category===currentCategory;
-    card.style.display=matchText&&matchCat?'':'none';
-    if(matchText&&matchCat)visible++;
+
+function convertUnit() {
+  const value = Number(document.getElementById('convertValue').value);
+  const from = document.getElementById('convertFrom').value;
+  const to = document.getElementById('convertTo').value;
+
+  const factors = {
+    m: {m:1, cm:100, km:0.001},
+    cm: {m:0.01, cm:1, km:0.00001},
+    km: {m:1000, cm:100000, km:1},
+    kg: {kg:1, g:1000},
+    g: {kg:0.001, g:1}
+  };
+
+  if (!Number.isFinite(value) || factors[from][to] === undefined) {
+    document.getElementById('convertResult').textContent =
+      'Không thể đổi hai đơn vị này. Hãy chọn cùng nhóm đơn vị.';
+    return;
+  }
+
+  document.getElementById('convertResult').textContent =
+    value + ' ' + from + ' = ' + (value*factors[from][to]) + ' ' + to;
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => alert('Đã sao chép!'))
+      .catch(() => alert('Không thể sao chép. Hãy thử lại.'));
+  } else {
+    const input = document.createElement('textarea');
+    input.value = text;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    input.remove();
+    alert('Đã sao chép!');
+  }
+}
+
+// ==================================
+// TEXT TO SPEECH
+// ==================================
+
+let ttsVoices = [];
+let ttsCurrentUtterance = null;
+let ttsFilteredVoices = [];
+
+function updateTTSCount() {
+  const text = document.getElementById('ttsText').value;
+  document.getElementById('ttsCount').textContent =
+    text.length + ' / 10000 ký tự';
+}
+
+function loadTTSVoices() {
+  if (!('speechSynthesis' in window)) return;
+
+  ttsVoices = speechSynthesis.getVoices();
+
+  const language = document.getElementById('ttsLanguage').value;
+  const gender = document.getElementById('ttsGender').value;
+  const select = document.getElementById('ttsVoice');
+
+  let voices = ttsVoices.filter(v => {
+    if (language === 'all') return true;
+    return v.lang.toLowerCase().startsWith(language);
   });
-  document.getElementById('empty').style.display=visible?'none':'block';
+
+  // Web Speech không cung cấp thông tin giới tính chuẩn.
+  // Đây chỉ là cách lọc tên giọng mang tính tham khảo.
+  if (gender !== 'all') {
+    const keywords = gender === 'female'
+      ? /female|woman|girl|nữ|hoai|linh|mai|thao/i
+      : /male|man|boy|nam|minh|tuan|long/i;
+
+    const matched = voices.filter(v => keywords.test(v.name));
+    if (matched.length) voices = matched;
+  }
+
+  select.innerHTML = '';
+  ttsFilteredVoices = voices;
+
+  if (!voices.length) {
+    const option = document.createElement('option');
+    option.textContent = 'Không tìm thấy giọng phù hợp';
+    option.value = '';
+    select.appendChild(option);
+    return;
+  }
+
+  voices.forEach((voice, index) => {
+    const option = document.createElement('option');
+    option.value = String(index);
+    option.textContent =
+      voice.name + ' (' + voice.lang + ')' +
+      (voice.localService ? ' - Có sẵn trên máy' : ' - Trực tuyến');
+    select.appendChild(option);
+  });
+
+  const vietnameseIndex = voices.findIndex(v =>
+    v.lang.toLowerCase().startsWith('vi')
+  );
+
+  if (vietnameseIndex >= 0) {
+    select.value = String(vietnameseIndex);
+  }
 }
+
+function speakTTS() {
+  if (!('speechSynthesis' in window)) {
+    alert('Trình duyệt của bạn chưa hỗ trợ đọc văn bản.');
+    return;
+  }
+
+  const text = document.getElementById('ttsText').value.trim();
+
+  if (!text) {
+    alert('Bạn hãy nhập văn bản cần đọc.');
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const select = document.getElementById('ttsVoice');
+  const voice = ttsFilteredVoices[Number(select.value)];
+
+  ttsCurrentUtterance = new SpeechSynthesisUtterance(text);
+
+  if (voice) {
+    ttsCurrentUtterance.voice = voice;
+    ttsCurrentUtterance.lang = voice.lang;
+  } else {
+    ttsCurrentUtterance.lang =
+      document.getElementById('ttsLanguage').value === 'en'
+      ? 'en-US' : 'vi-VN';
+  }
+
+  ttsCurrentUtterance.rate =
+    Number(document.getElementById('ttsRate').value);
+
+  ttsCurrentUtterance.pitch =
+    Number(document.getElementById('ttsPitch').value);
+
+  const status = document.getElementById('ttsStatus');
+
+  ttsCurrentUtterance.onstart = () => {
+    status.textContent = '🔊 Đang đọc văn bản...';
+  };
+
+  ttsCurrentUtterance.onend = () => {
+    status.textContent = '✅ Đã đọc xong văn bản.';
+  };
+
+  ttsCurrentUtterance.onerror = event => {
+    status.textContent = 'Có lỗi khi đọc: ' + event.error;
+  };
+
+  speechSynthesis.speak(ttsCurrentUtterance);
+}
+
+function pauseTTS() {
+  if (speechSynthesis.speaking) {
+    speechSynthesis.pause();
+    document.getElementById('ttsStatus').textContent = '⏸ Đã tạm dừng.';
+  }
+}
+
+function resumeTTS() {
+  if (speechSynthesis.paused) {
+    speechSynthesis.resume();
+    document.getElementById('ttsStatus').textContent = '▶ Đang tiếp tục đọc.';
+  }
+}
+
+function stopTTS() {
+  if ('speechSynthesis' in window) {
+    speechSynthesis.cancel();
+    document.getElementById('ttsStatus').textContent = '■ Đã dừng đọc.';
+  }
+}
+
+function ttsMP3Info() {
+  alert(
+    'Tính năng tải MP3 cần kết nối dịch vụ AI Text to Speech qua máy chủ bảo mật. Phiên bản hiện tại chỉ hỗ trợ đọc trực tiếp trên thiết bị.'
+  );
+}
+
+// ==================================
+// SEARCH AND FILTER
+// ==================================
+
+function searchTools() {
+  const keyword = document.getElementById('searchInput').value.toLowerCase();
+
+  document.querySelectorAll('.card').forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const title = card.querySelector('h3').textContent.toLowerCase();
+
+    card.style.display =
+      name.includes(keyword) || title.includes(keyword) ? '' : 'none';
+  });
+}
+
+document.getElementById('searchInput').addEventListener('input', searchTools);
+
+function setCategory(category, button) {
+  document.querySelectorAll('.category-btn').forEach(btn =>
+    btn.classList.remove('active')
+  );
+
+  button.classList.add('active');
+
+  document.querySelectorAll('.card').forEach(card => {
+    card.style.display =
+      category === 'all' || card.dataset.category === category
+      ? '' : 'none';
+  });
+
+  document.getElementById('searchInput').value = '';
+}
+
 </script>
 </body>
 </html>
