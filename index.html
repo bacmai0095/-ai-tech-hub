@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AI & Tech Hub - Kho công cụ AI, tiện ích trực tuyến và thủ thuật công nghệ miễn phí.">
+<meta name="theme-color" content="#101426">
+<title>AI & Tech Hub - Công cụ AI miễn phí</title>
+<style>
+:root {
+  --bg:#0c1020;
+  --panel:#151c30;
+  --panel2:#1b2540;
+  --text:#f4f6ff;
+  --muted:#9ba8c2;
+  --accent:#8b7cff;
+  --cyan:#51d5e8;
+  --border:#29334d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#0c1020ed;backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1120px;margin:auto;padding:16px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.logo{font-size:21px;font-weight:850;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
+nav a:hover{color:white}
+.container{max-width:1120px;margin:auto;padding:0 22px}
+.hero{text-align:center;padding:75px 15px 48px}
+.tag{
+  display:inline-block;padding:8px 14px;border-radius:30px;
+  background:#8b7cff20;color:#b7adff;font-size:12px;
+  border:1px solid #8b7cff50;
+}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.12;letter-spacing:-2px;margin:22px 0 15px}
+.gradient{
+  background:linear-gradient(90deg,#a89bff,#56d6e8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);line-height:1.8;max-width:620px;margin:0 auto 25px}
+.search{
+  max-width:590px;margin:auto;display:flex;gap:10px;
+  padding:7px;background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;
+}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:white;padding:10px}
+.btn{
+  border:0;border-radius:9px;background:var(--accent);
+  color:white;padding:11px 17px;cursor:pointer;font-weight:650;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn.secondary{background:var(--panel2);border:1px solid var(--border)}
+.stats{
+  display:flex;justify-content:center;gap:35px;margin-top:27px;
+  color:var(--muted);font-size:13px;flex-wrap:wrap;
+}
+.stats strong{color:white}
+.section{padding:30px 0 45px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
+h2{font-size:25px;margin:0 0 7px;letter-spacing:-.7px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.chip{
+  padding:9px 15px;border:1px solid var(--border);border-radius:30px;
+  background:var(--panel);color:var(--muted);cursor:pointer;font-size:13px;
+}
+.chip.active,.chip:hover{background:#8b7cff25;color:#c5bdff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:20px;transition:.2s;
+}
+.card:hover{transform:translateY(-3px);border-color:#7770c5}
+.card-icon{
+  width:46px;height:46px;border-radius:12px;
+  display:grid;place-items:center;background:#8b7cff20;font-size:23px;
+  margin-bottom:15px;
+}
+.card h3{font-size:17px;margin:0 0 9px}
+.card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:42px}
+.card button{margin-top:8px;width:100%}
+.tool-area{display:none;margin-top:16px}
+.tool-area.open{display:block}
+.tool-box{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:23px;margin-top:20px;
+}
+.tool-box h3{margin:0 0 8px}
+.field{margin:15px 0}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+.field input,.field textarea,.field select{
+  width:100%;padding:12px;border-radius:9px;
+  border:1px solid var(--border);background:#0d1427;color:white;outline:none;
+}
+.field textarea{min-height:120px;resize:vertical}
+.result{
+  padding:14px;background:#0d1427;border:1px solid var(--border);
+  border-radius:9px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere;
+}
+footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:13px;text-align:center}
+.empty{color:var(--muted);padding:25px;text-align:center;display:none}
+@media(max-width:760px){
+  nav{gap:12px;font-size:12px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero{padding-top:55px}
+}
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+  .nav{padding:13px 15px}
+  .logo{font-size:18px}
+  nav{gap:10px}
+  .container{padding:0 15px}
+  .hero{padding-top:45px}
+  .stats{gap:15px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a href="#" class="logo">AI & <span>Tech Hub.</span></a>
+    <nav>
+      <a href="#tools">Công cụ</a>
+      <a href="#about">Giới thiệu</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <span class="tag">✦ Nền tảng tiện ích công nghệ miễn phí</span>
+  <h1>Khám phá sức mạnh<br><span class="gradient">AI & Công nghệ</span></h1>
+  <p>Tổng hợp công cụ AI, tiện ích trực tuyến và thủ thuật công nghệ giúp công việc của bạn đơn giản và hiệu quả hơn.</p>
+  <div class="search">
+    <input id="searchInput" placeholder="Tìm kiếm công cụ bạn cần..." oninput="filterTools()">
+    <button class="btn" onclick="filterTools()">Tìm kiếm</button>
+  </div>
+  <div class="stats">
+    <span>🧰 <strong>5</strong> công cụ</span>
+    <span>💰 <strong>Miễn phí</strong></span>
+    <span>📱 <strong>Đa thiết bị</strong></span>
+  </div>
+</section>
+
+<div class="container">
+<section class="section" id="tools">
+  <div class="section-title">
+    <div>
+      <h2>Khám phá công cụ</h2>
+      <p class="sub">Những tiện ích hữu ích dành cho bạn</p>
+    </div>
+  </div>
+
+  <div class="categories">
+    <button class="chip active" onclick="setCategory('all',this)">Tất cả</button>
+    <button class="chip" onclick="setCategory('utility',this)">Tiện ích</button>
+    <button class="chip" onclick="setCategory('ai',this)">Công cụ AI</button>
+  </div>
+
+  <div class="grid" id="toolGrid">
+    <article class="card" data-category="utility" data-name="máy tính phần trăm tính chiết khấu giảm giá">
+      <div class="card-icon">🧮</div>
+      <h3>Máy tính phần trăm</h3>
+      <p>Tính phần trăm, giảm giá và mức tăng giảm nhanh chóng.</p>
+      <button class="btn" onclick="openTool('percent')">Sử dụng ngay →</button>
+    </article>
+
+    <article class="card" data-category="utility" data-name="tạo mật khẩu password bảo mật">
+      <div class="card-icon">🔐</div>
+      <h3>Tạo mật khẩu</h3>
+      <p>Tạo mật khẩu ngẫu nhiên với độ dài tùy chọn.</p>
+      <button class="btn" onclick="openTool('password')">Sử dụng ngay →</button>
+    </article>
+
+    <article class="card" data-category="utility" data-name="đếm từ ký tự văn bản">
+      <div class="card-icon">📝</div>
+      <h3>Đếm từ và ký tự</h3>
+      <p>Đếm số từ, ký tự và dòng trong văn bản.</p>
+      <button class="btn" onclick="openTool('counter')">Sử dụng ngay →</button>
+    </article>
+
+    <article class="card" data-category="ai" data-name="tạo prompt câu lệnh chatgpt ai">
+      <div class="card-icon">🤖</div>
+      <h3>Trợ lý tạo Prompt AI</h3>
+      <p>Gợi ý câu lệnh để sử dụng ChatGPT hiệu quả hơn.</p>
+      <button class="btn" onclick="openTool('prompt')">Sử dụng ngay →</button>
+    </article>
+
+    <article class="card" data-category="utility" data-name="chuyển đổi đơn vị chiều dài khối lượng nhiệt độ">
+      <div class="card-icon">📏</div>
+      <h3>Chuyển đổi đơn vị</h3>
+      <p>Chuyển đổi mét, centimet, kilomet và các đơn vị khác.</p>
+      <button class="btn" onclick="openTool('convert')">Sử dụng ngay →</button>
+    </article>
+  </div>
+  <div class="empty" id="empty">Không tìm thấy công cụ phù hợp.</div>
+
+  <div class="tool-area" id="toolArea">
+    <div class="tool-box">
+      <div class="section-title">
+        <div>
+          <h3 id="toolTitle">Công cụ</h3>
+          <p class="sub" id="toolDescription"></p>
+        </div>
+        <button class="btn secondary" onclick="closeTool()">✕ Đóng</button>
+      </div>
+      <div id="toolContent"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>Về AI & Tech Hub</h2>
+  <p class="sub" style="line-height:1.9;max-width:700px">
+    AI & Tech Hub là nơi tổng hợp các công cụ trực tuyến miễn phí,
+    chia sẻ kiến thức về trí tuệ nhân tạo và thủ thuật công nghệ.
+    Chúng tôi hướng đến trải nghiệm đơn giản, hữu ích và dễ sử dụng.
+  </p>
+</section>
+</div>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>AI & Tech Hub.</strong><br><br>
+    Công cụ hữu ích – Công nghệ dễ dàng.<br>
+    © 2026 AI & Tech Hub. All rights reserved.
+  </div>
+</footer>
+
+<script>
+const area=document.getElementById('toolArea');
+const content=document.getElementById('toolContent');
+
+function openTool(name){
+  const tools={
+    percent:{
+      title:'🧮 Máy tính phần trăm',
+      desc:'Tính tỷ lệ phần trăm và giảm giá.',
+      html:`<div class="field"><label>Giá trị ban đầu</label><input id="p1" type="number" placeholder="Ví dụ: 500000"></div>
+      <div class="field"><label>Phần trăm (%)</label><input id="p2" type="number" placeholder="Ví dụ: 20"></div>
+      <button class="btn" onclick="calcPercent()">Tính kết quả</button><div id="pResult" class="result">Kết quả sẽ hiển thị tại đây.</div>`
+    },
+    password:{
+      title:'🔐 Tạo mật khẩu',
+      desc:'Tạo mật khẩu ngẫu nhiên ngay trên trình duyệt.',
+      html:`<div class="field"><label>Độ dài mật khẩu (8–64)</label><input id="passLength" type="number" min="8" max="64" value="16"></div>
+      <button class="btn" onclick="makePassword()">Tạo mật khẩu</button>
+      <div id="passResult" class="result">Mật khẩu của bạn sẽ xuất hiện tại đây.</div>
+      <button class="btn secondary" onclick="copyResult('passResult')">Sao chép</button>`
+    },
+    counter:{
+      title:'📝 Đếm từ và ký tự',
+      desc:'Phân tích văn bản nhanh chóng.',
+      html:`<div class="field"><label>Nhập văn bản</label><textarea id="counterText" placeholder="Nhập hoặc dán văn bản tại đây..." oninput="countText()"></textarea></div>
+      <div class="result" id="countResult">0 từ · 0 ký tự · 0 dòng</div>`
+    },
+    prompt:{
+      title:'🤖 Trợ lý tạo Prompt AI',
+      desc:'Tạo câu lệnh gợi ý để sử dụng với AI.',
+      html:`<div class="field"><label>Bạn muốn AI làm gì?</label><input id="promptTask" placeholder="Ví dụ: Viết bài quảng cáo bán hàng"></div>
+      <div class="field"><label>Phong cách mong muốn</label><select id="promptStyle"><option>Chuyên nghiệp</option><option>Thân thiện, gần gũi</option><option>Hài hước, sáng tạo</option><option>Ngắn gọn, súc tích</option></select></div>
+      <div class="field"><label>Thông tin bổ sung</label><textarea id="promptExtra" placeholder="Nhập yêu cầu cụ thể..."></textarea></div>
+      <button class="btn" onclick="makePrompt()">Tạo Prompt</button>
+      <div id="promptResult" class="result">Prompt sẽ hiển thị tại đây.</div>
+      <button class="btn secondary" onclick="copyResult('promptResult')">Sao chép Prompt</button>`
+    },
+    convert:{
+      title:'📏 Chuyển đổi đơn vị',
+      desc:'Chuyển đổi các đơn vị thông dụng.',
+      html:`<div class="field"><label>Giá trị cần chuyển đổi</label><input id="cValue" type="number" value="1"></div>
+      <div class="field"><label>Chuyển từ</label><select id="cFrom"><option value="m">Mét (m)</option><option value="cm">Centimet (cm)</option><option value="km">Kilomet (km)</option><option value="mm">Milimet (mm)</option></select></div>
+      <div class="field"><label>Chuyển sang</label><select id="cTo"><option value="cm">Centimet (cm)</option><option value="m">Mét (m)</option><option value="km">Kilomet (km)</option><option value="mm">Milimet (mm)</option></select></div>
+      <button class="btn" onclick="convertUnit()">Chuyển đổi</button><div id="cResult" class="result">Kết quả sẽ xuất hiện tại đây.</div>`
+    }
+  };
+  const t=tools[name];
+  document.getElementById('toolTitle').textContent=t.title;
+  document.getElementById('toolDescription').textContent=t.desc;
+  content.innerHTML=t.html;
+  area.classList.add('open');
+  area.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeTool(){area.classList.remove('open')}
+function calcPercent(){
+  const a=Number(document.getElementById('p1').value);
+  const b=Number(document.getElementById('p2').value);
+  if(!Number.isFinite(a)||!Number.isFinite(b)||document.getElementById('p1').value===''||document.getElementById('p2').value===''){
+    document.getElementById('pResult').textContent='Vui lòng nhập đầy đủ thông tin.';return;
+  }
+  const v=a*b/100;
+  document.getElementById('pResult').textContent=
+  `${b}% của ${a.toLocaleString('vi-VN')} = ${v.toLocaleString('vi-VN')}\nGiá trị sau khi giảm ${b}% = ${(a-v).toLocaleString('vi-VN')}`;
+}
+function makePassword(){
+  const n=Math.max(8,Math.min(64,Number(document.getElementById('passLength').value)||16));
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*';
+  const values=new Uint32Array(n);
+  crypto.getRandomValues(values);
+  const pass=Array.from(values,x=>chars[x%chars.length]).join('');
+  document.getElementById('passResult').textContent=pass;
+}
+function countText(){
+  const t=document.getElementById('counterText').value;
+  const words=t.trim()?t.trim().split(/\s+/u).length:0;
+  const lines=t.length?t.split(/\n/).length:0;
+  document.getElementById('countResult').textContent=
+  `${words} từ · ${t.length} ký tự · ${lines} dòng`;
+}
+function makePrompt(){
+  const task=document.getElementById('promptTask').value.trim();
+  const style=document.getElementById('promptStyle').value;
+  const extra=document.getElementById('promptExtra').value.trim();
+  if(!task){document.getElementById('promptResult').textContent='Bạn hãy nhập nhiệm vụ trước nhé.';return}
+  document.getElementById('promptResult').textContent=
+  `Bạn là một chuyên gia. Hãy thực hiện yêu cầu sau: ${task}.\n\nPhong cách: ${style}.\n\nThông tin bổ sung: ${extra||'Không có'}.\n\nHãy trình bày kết quả rõ ràng, hữu ích và dễ hiểu.`;
+}
+function convertUnit(){
+  const factors={m:1,cm:.01,km:1000,mm:.001};
+  const v=Number(document.getElementById('cValue').value);
+  const from=document.getElementById('cFrom').value;
+  const to=document.getElementById('cTo').value;
+  if(document.getElementById('cValue').value===''||!Number.isFinite(v)){
+    document.getElementById('cResult').textContent='Vui lòng nhập giá trị hợp lệ.';return;
+  }
+  const result=v*factors[from]/factors[to];
+  document.getElementById('cResult').textContent=`Kết quả: ${result.toLocaleString('vi-VN',{maximumFractionDigits:8})} ${to}`;
+}
+function copyResult(id){
+  const t=document.getElementById(id).textContent;
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(t).then(()=>alert('Đã sao chép!')).catch(()=>alert('Không thể sao chép tự động.'));
+  }else{alert('Trình duyệt không hỗ trợ sao chép tự động. Hãy chọn và sao chép nội dung.')}
+}
+let currentCategory='all';
+function setCategory(cat,btn){
+  currentCategory=cat;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  filterTools();
+}
+function filterTools(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  let visible=0;
+  document.querySelectorAll('.card').forEach(card=>{
+    const matchText=card.dataset.name.includes(q)||card.innerText.toLowerCase().includes(q);
+    const matchCat=currentCategory==='all'||card.dataset.category===currentCategory;
+    card.style.display=matchText&&matchCat?'':'none';
+    if(matchText&&matchCat)visible++;
+  });
+  document.getElementById('empty').style.display=visible?'none':'block';
+}
+</script>
+</body>
+</html>
